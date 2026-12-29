@@ -1,0 +1,160 @@
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7f6;
+}
+
+/* IMAGEN */
+
+.login-imagen {
+  width: 55%;
+  background:
+    linear-gradient(
+      rgba(5, 45, 34, 0.65),
+      rgba(5, 45, 34, 0.85)
+    ),
+    url('https://images.unsplash.com/photo-1519003722824-194d4455a60e?w=1400')
+    center/cover;
+
+  display: flex;
+  align-items: flex-end;
+  padding: 65px;
+  color: white;
+}
+
+.imagen-contenido h1 {
+  font-size: 42px;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+}
+
+.imagen-contenido p {
+  font-size: 17px;
+}
+
+/* FORMULARIO */
+
+.login-formulario {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.formulario-contenido {
+  width: 100%;
+  max-width: 390px;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 17px;
+  background: #176b50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 30px;
+  color: #183b30;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #7b8580;
+  margin-bottom: 35px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: #344b40;
+  margin-bottom: 9px;
+  margin-top: 20px;
+}
+
+.campo {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dce4df;
+  border-radius: 9px;
+  padding: 0 14px;
+  background: white;
+  gap: 10px;
+}
+
+.campo:focus-within {
+  border-color: #21835f;
+}
+
+.campo input {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.mostrar {
+  border: none;
+  background: transparent;
+  color: #176b50;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-login {
+  width: 100%;
+  height: 52px;
+  margin-top: 30px;
+  background: #176b50;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-login:hover {
+  background: #10543e;
+}
+
+.btn-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #d33b3b;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.pie {
+  text-align: center;
+  color: #929b96;
+  font-size: 12px;
+  margin-top: 45px;
+}
+
+@media (max-width: 800px) {
+  .login-imagen {
+    display: none;
+  }
+
+  .login-formulario {
+    width: 100%;
+    min-height: 100vh;
+  }
+}

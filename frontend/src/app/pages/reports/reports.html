@@ -1,0 +1,119 @@
+
+<div class="pagina">
+
+  <section class="tarjeta">
+
+    <h2>REPORTE DE CARRERAS</h2>
+
+    <div class="filtros">
+      <label>SELECCIONE FILTRO MES:</label>
+
+      <input
+        type="month"
+        name="mes"
+        [(ngModel)]="mes"
+      />
+
+      <button
+        class="btn-generar"
+        (click)="generarReporte()"
+        [disabled]="cargando">
+        Generar Reporte
+      </button>
+
+      <button
+        class="btn-pdf"
+        (click)="generarPDF()"
+        [disabled]="cargando || total === 0">
+        Descargar PDF
+      </button>
+    </div>
+
+    <div class="alerta error" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="alerta mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <p *ngIf="cargando">Cargando información...</p>
+
+    <div class="tabla-contenedor" *ngIf="!cargando">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Vehículo</th>
+            <th>Estado</th>
+            <th>Destino</th>
+            <th>Sector</th>
+            <th>Costo</th>
+            <th>Turno</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let carrera of carreras">
+            <td>{{ carrera.fecha | date:'dd/MM/yyyy - HH:mm:ss' }}</td>
+            <td>{{ nombreCliente(carrera) }}</td>
+            <td>{{ nombreVehiculo(carrera) }}</td>
+            <td class="estado">{{ carrera.estado }}</td>
+            <td>{{ carrera.ubicacion }}</td>
+            <td>{{ carrera.sector }}</td>
+            <td>{{ carrera.precio | number:'1.0-2' }}</td>
+            <td>—</td>
+          </tr>
+
+          <tr *ngIf="carreras.length === 0">
+            <td colspan="8" class="sin-datos">
+              No existen carreras para este mes.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginacion" *ngIf="total > 0">
+      <span>
+        Mostrando {{ (pagina - 1) * limite + 1 }}
+        a {{ pagina * limite > total ? total : pagina * limite }}
+        de {{ total }} carreras realizadas.
+      </span>
+
+      <button (click)="cambiarPagina(1)" [disabled]="pagina === 1">
+        «
+      </button>
+
+      <button (click)="cambiarPagina(pagina - 1)" [disabled]="pagina === 1">
+        ‹
+      </button>
+
+      <span class="numero-pagina">{{ pagina }}</span>
+
+      <button
+        (click)="cambiarPagina(pagina + 1)"
+        [disabled]="pagina >= totalPaginas">
+        ›
+      </button>
+
+      <button
+        (click)="cambiarPagina(totalPaginas)"
+        [disabled]="pagina >= totalPaginas">
+        »
+      </button>
+
+      <select
+        [(ngModel)]="limite"
+        name="limite"
+        (change)="cambiarLimite()">
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="25">25</option>
+        <option [ngValue]="50">50</option>
+      </select>
+    </div>
+
+  </section>
+
+</div>

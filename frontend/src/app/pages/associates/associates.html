@@ -1,0 +1,162 @@
+
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Gestión de socios</h1>
+      <p>Administración y control de socios de NULMETRO.</p>
+    </div>
+  </div>
+
+  <!-- CREAR SOCIO -->
+  <div class="accordion-card">
+
+    <button class="accordion-header" type="button"
+      (click)="mostrarCrear = !mostrarCrear">
+      <span>
+        <i class="arrow" [class.open]="mostrarCrear">›</i>
+        Crear Socio
+      </span>
+      <span class="accordion-icon">+</span>
+    </button>
+
+    <div class="accordion-body" *ngIf="mostrarCrear">
+
+      <h2>{{ editando ? 'Editar socio' : 'Datos del socio' }}</h2>
+
+      <form (ngSubmit)="guardarSocio()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Nombres completos</label>
+            <input type="text" name="nombres"
+              [(ngModel)]="formulario.nombres"
+              placeholder="Ingrese los nombres completos"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label>Cédula</label>
+            <input type="text" name="cedula"
+              [(ngModel)]="formulario.cedula"
+              maxlength="10"
+              placeholder="Ingrese la cédula"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label>Número de unidad</label>
+            <input type="number" name="numeroUnidad"
+              [(ngModel)]="formulario.numeroUnidad"
+              min="0" required />
+          </div>
+
+          <div class="form-group">
+            <label>Rol</label>
+            <select name="rol" [(ngModel)]="formulario.rol">
+              <option value="Socio">Socio</option>
+              <option value="Admin">Admin</option>
+              <option value="Secretaría">Secretaría</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha de ingreso</label>
+            <input type="date" name="fechaIngreso"
+              [(ngModel)]="formulario.fechaIngreso" />
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            {{ editando ? 'Actualizar socio' : 'Guardar socio' }}
+          </button>
+
+          <button type="button" class="btn-secondary"
+            *ngIf="editando" (click)="cancelarEdicion()">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- VER SOCIOS -->
+  <div class="accordion-card">
+
+    <button class="accordion-header" type="button"
+      (click)="mostrarSocios = !mostrarSocios">
+      <span>
+        <i class="arrow" [class.open]="mostrarSocios">›</i>
+        Ver Socios
+      </span>
+      <span class="total">{{ socios.length }} socios</span>
+    </button>
+
+    <div class="accordion-body" *ngIf="mostrarSocios">
+
+      <div class="search-box">
+        <input type="text"
+          [(ngModel)]="busqueda"
+          placeholder="Buscar socio por nombre o cédula..." />
+      </div>
+
+      <div class="socios-grid">
+
+        <div class="socio-card"
+          *ngFor="let socio of sociosFiltrados">
+
+          <div class="socio-card-header">
+            <div class="avatar">
+              {{ socio.nombres.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="socio-info">
+              <h3>{{ socio.nombres }}</h3>
+              <span>{{ socio.rol }}</span>
+            </div>
+          </div>
+
+          <div class="socio-details">
+            <p><strong>Cédula:</strong> {{ socio.cedula }}</p>
+            <p><strong>Número unidad:</strong> {{ socio.numeroUnidad }}</p>
+            <p><strong>Fecha ingreso:</strong> {{ socio.fechaIngreso | date:'dd/MM/yyyy' }}</p>
+            <p>
+              <strong>Estado:</strong>
+              <span [class.estado-activo]="socio.estado"
+                [class.estado-inactivo]="!socio.estado">
+                {{ socio.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </p>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-edit" type="button"
+              (click)="editarSocio(socio)">
+              Editar
+            </button>
+
+            <button class="btn-delete" type="button"
+              (click)="eliminarSocio(socio.id)">
+              Eliminar
+            </button>
+          </div>
+
+        </div>
+
+        <div class="empty" *ngIf="sociosFiltrados.length === 0">
+          No se encontraron socios registrados.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <p class="success-message" *ngIf="mensaje">{{ mensaje }}</p>
+  <p class="error-message" *ngIf="error">{{ error }}</p>
+
+</div>

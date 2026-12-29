@@ -1,0 +1,87 @@
+
+.sidebar {
+  width: 260px;
+  min-height: calc(100vh - 32px);
+  background: #35A77D;
+  border-radius: 12px;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 12px 0 25px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  background: rgba(255,255,255,.18);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,.35);
+  margin: 5px 5px 25px;
+}
+
+.menu-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 0 10px 14px;
+  opacity: .8;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 13px;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.menu-item i {
+  font-size: 19px;
+  width: 23px;
+  text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #197B5B;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 8px 5px;
+  border-top: 1px solid rgba(255,255,255,.3);
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}

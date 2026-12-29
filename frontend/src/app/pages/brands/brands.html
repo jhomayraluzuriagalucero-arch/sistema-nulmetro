@@ -1,0 +1,121 @@
+<div class="pagina-marcas">
+
+  <div class="panel crear-panel">
+
+    <h3>Crear Marcas vehículos</h3>
+
+    <form (ngSubmit)="guardarMarca()">
+
+      <div class="formulario">
+
+        <label for="nombre">
+          Nombre de la marca:
+        </label>
+
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="nombre"
+          placeholder="Nombre de la marca"
+          required
+        />
+
+        <div class="botones-formulario">
+
+          <button
+            type="submit"
+            class="btn-crear"
+            [disabled]="guardando"
+          >
+            {{
+              guardando
+                ? 'Guardando...'
+                : editando
+                  ? 'Actualizar'
+                  : 'Crear'
+            }}
+          </button>
+
+          <button
+            *ngIf="editando"
+            type="button"
+            class="btn-cancelar"
+            (click)="cancelarEdicion()"
+          >
+            Cancelar
+          </button>
+
+        </div>
+
+      </div>
+
+    </form>
+
+    <div class="mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
+
+  </div>
+
+  <div class="panel tabla-panel">
+
+    <h3>Listado de marcas</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Nombre</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let marca of marcas">
+
+          <td>{{ marca.id }}</td>
+
+          <td>{{ marca.nombre }}</td>
+
+          <td class="acciones">
+
+            <button
+              class="btn-editar"
+              type="button"
+              (click)="editarMarca(marca)"
+            >
+              Editar
+            </button>
+
+            <button
+              class="btn-eliminar"
+              type="button"
+              (click)="eliminarMarca(marca.id)"
+            >
+              Eliminar
+            </button>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="marcas.length === 0">
+          <td colspan="3" class="vacio">
+            No existen marcas registradas.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

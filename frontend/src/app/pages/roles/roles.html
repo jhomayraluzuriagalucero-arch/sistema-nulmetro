@@ -1,0 +1,98 @@
+
+<div class="roles-page">
+
+  <section class="formulario-panel">
+    <h2>{{ editando ? 'Editar Rol' : 'Crear Roles' }}</h2>
+
+    @if (mensaje) {
+      <div class="alerta exito">{{ mensaje }}</div>
+    }
+
+    @if (error) {
+      <div class="alerta error">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="guardarRol()" class="formulario">
+
+      <label for="nombre">Nombre del rol:</label>
+
+      <input
+        id="nombre"
+        type="text"
+        name="nombre"
+        [(ngModel)]="nombre"
+        placeholder="Nombre de rol"
+        required
+      />
+
+      <div class="botones-formulario">
+        <button type="submit" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Crear') }}
+        </button>
+
+        @if (editando) {
+          <button
+            type="button"
+            class="btn-cancelar"
+            (click)="cancelarEdicion()"
+          >
+            Cancelar
+          </button>
+        }
+      </div>
+
+    </form>
+  </section>
+
+  <section class="tabla-panel">
+
+    <div class="tabla-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (rol of roles; track rol.id) {
+            <tr>
+              <td>{{ rol.id }}</td>
+              <td>{{ rol.nombre }}</td>
+
+              <td class="acciones">
+                <button
+                  type="button"
+                  class="btn-editar"
+                  title="Editar"
+                  (click)="editarRol(rol)"
+                >
+                  ✎
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-eliminar"
+                  title="Eliminar"
+                  (click)="eliminarRol(rol)"
+                >
+                  🗑
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="sin-registros">
+                No hay roles registrados.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</div>

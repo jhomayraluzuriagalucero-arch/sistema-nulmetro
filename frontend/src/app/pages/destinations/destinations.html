@@ -1,0 +1,139 @@
+
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Gestión de destinos</h1>
+      <p>Administra los destinos y sectores de NULMETRO.</p>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <h2>{{ editando ? 'Editar destino' : 'Registrar destino' }}</h2>
+
+    <form (ngSubmit)="guardarDestino()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Nombre del destino</label>
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="formulario.nombre"
+            placeholder="Ej. Terminal Terrestre"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Sector</label>
+          <select name="sector" [(ngModel)]="formulario.sector">
+            <option value="">Seleccione un sector</option>
+            <option value="Norte">Norte</option>
+            <option value="Sur">Sur</option>
+            <option value="Centro">Centro</option>
+            <option value="Valle">Valle</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Descripción</label>
+          <textarea
+            name="descripcion"
+            [(ngModel)]="formulario.descripcion"
+            placeholder="Descripción del destino"
+            rows="3"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editando ? 'Actualizar destino' : 'Guardar destino' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          *ngIf="editando"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar
+        </button>
+      </div>
+
+    </form>
+
+    <p class="success-message" *ngIf="mensaje">{{ mensaje }}</p>
+    <p class="error-message" *ngIf="error">{{ error }}</p>
+  </div>
+
+  <div class="content-card">
+
+    <div class="table-header">
+      <h2>Destinos registrados</h2>
+      <span class="total">Total: {{ destinos.length }}</span>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>DESTINO</th>
+            <th>SECTOR</th>
+            <th>DESCRIPCIÓN</th>
+            <th>ESTADO</th>
+            <th>ACCIONES</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let destino of destinos">
+            <td>{{ destino.nombre }}</td>
+            <td>{{ destino.sector || 'No especificado' }}</td>
+            <td>{{ destino.descripcion || 'Sin descripción' }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.active]="destino.estado"
+                [class.inactive]="!destino.estado"
+              >
+                {{ destino.estado ? 'ACTIVO' : 'INACTIVO' }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="editarDestino(destino)"
+              >
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="eliminarDestino(destino.id)"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="destinos.length === 0">
+            <td colspan="5" class="empty">
+              No hay destinos registrados.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

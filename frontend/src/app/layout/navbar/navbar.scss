@@ -1,0 +1,67 @@
+
+.topbar {
+  min-height: 65px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+
+.breadcrumb {
+  color: #718078;
+  font-size: 15px;
+}
+
+.topbar strong {
+  color: #253A32;
+  font-size: 16px;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #EAF4F0;
+  display: grid;
+  place-items: center;
+  color: #197B5B;
+  font-size: 20px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info strong {
+  font-size: 14px;
+}
+
+.user-info small {
+  color: #718078;
+  font-size: 12px;
+}
+
+.logout {
+  border: 0;
+  background: #EAF4F0;
+  color: #197B5B;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+.logout:hover {
+  background: #D5EAE0;
+}

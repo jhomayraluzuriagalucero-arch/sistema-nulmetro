@@ -1,0 +1,175 @@
+<div class="pagina">
+  <div class="encabezado">
+    <h2>Gestión de turnos</h2>
+    <p>Registra y administra los turnos de los conductores.</p>
+  </div>
+
+  <div class="alerta exito" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="alerta error" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <section class="tarjeta">
+    <h3>{{ editando ? 'Editar turno' : 'Registrar turno' }}</h3>
+
+    <form (ngSubmit)="guardarTurno()">
+      <div class="formulario">
+
+        <div class="campo">
+          <label>Fecha</label>
+          <input
+            type="date"
+            name="fecha"
+            [(ngModel)]="turno.fecha"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Hora de inicio</label>
+          <input
+            type="time"
+            name="horaInicio"
+            [(ngModel)]="turno.horaInicio"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Hora de fin</label>
+          <input
+            type="time"
+            name="horaFin"
+            [(ngModel)]="turno.horaFin"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Conductor</label>
+          <select
+            name="driverId"
+            [(ngModel)]="turno.driverId"
+            required
+          >
+            <option value="">Seleccionar conductor</option>
+            <option *ngFor="let conductor of conductores" [value]="conductor.id">
+              {{ conductor.nombres }} {{ conductor.apellidos || '' }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Vehículo</label>
+          <select
+            name="vehicleId"
+            [(ngModel)]="turno.vehicleId"
+            required
+          >
+            <option value="">Seleccionar vehículo</option>
+            <option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id">
+              Unidad {{ vehiculo.unidad }} - {{ vehiculo.placa }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Tipo de turno</label>
+          <select
+            name="shiftTypeId"
+            [(ngModel)]="turno.shiftTypeId"
+            required
+          >
+            <option value="">Seleccionar tipo</option>
+            <option *ngFor="let tipo of tiposTurno" [value]="tipo.id">
+              {{ tipo.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Estado</label>
+          <select name="estado" [(ngModel)]="turno.estado">
+            <option value="PROGRAMADO">PROGRAMADO</option>
+            <option value="EN CURSO">EN CURSO</option>
+            <option value="FINALIZADO">FINALIZADO</option>
+            <option value="CANCELADO">CANCELADO</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="botones-formulario">
+        <button type="submit" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : editando ? 'Actualizar turno' : 'Guardar turno' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-cancelar"
+          *ngIf="editando"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Listado de turnos</h3>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Horario</th>
+            <th>Conductor</th>
+            <th>Vehículo</th>
+            <th>Tipo de turno</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of turnos">
+            <td>{{ item.id }}</td>
+            <td>{{ item.fecha | date:'dd/MM/yyyy' }}</td>
+            <td>{{ item.horaInicio }} - {{ item.horaFin }}</td>
+            <td>
+              {{ item.conductor?.nombres }}
+              {{ item.conductor?.apellidos || '' }}
+            </td>
+            <td>
+              Unidad {{ item.vehiculo?.unidad }}
+              ({{ item.vehiculo?.placa }})
+            </td>
+            <td>{{ item.tipoTurno?.nombre }}</td>
+            <td>{{ item.estado }}</td>
+            <td class="acciones">
+              <button class="btn-editar" (click)="editarTurno(item)">
+                Editar
+              </button>
+
+              <button class="btn-eliminar" (click)="eliminarTurno(item)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="turnos.length === 0">
+            <td colspan="8" class="sin-datos">
+              No hay turnos registrados.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,35 @@
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <i class="bi bi-bus-front-fill"></i>
+    </div>
+    <span>NULMETRO</span>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <p class="menu-title">MENÚ PRINCIPAL</p>
+
+  <nav class="menu">
+    @for (item of menu; track item.ruta) {
+      <a
+        [routerLink]="item.ruta"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="menu-item">
+
+        <i class="bi" [class]="item.icono"></i>
+        <span>{{ item.nombre }}</span>
+
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <i class="bi bi-shield-check"></i>
+    <span>Sistema NULMETRO</span>
+  </div>
+
+</aside>

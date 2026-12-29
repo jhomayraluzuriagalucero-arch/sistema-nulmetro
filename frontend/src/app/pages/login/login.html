@@ -1,0 +1,85 @@
+
+<div class="login-container">
+
+  <div class="login-imagen">
+
+    <div class="imagen-contenido">
+      <h1>NULMETRO</h1>
+      <p>Sistema de administración de transporte</p>
+    </div>
+
+  </div>
+
+  <div class="login-formulario">
+
+    <div class="formulario-contenido">
+
+      <div class="logo">
+        <span> N </span>
+      </div>
+
+      <h2>Bienvenido</h2>
+      <p class="subtitulo">
+        Ingresa tus credenciales para continuar
+      </p>
+
+      <form (ngSubmit)="iniciarSesion()">
+
+        <label>Correo electrónico</label>
+
+        <div class="campo">
+          <span>✉</span>
+          <input
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="Ingresa tu correo"
+            required
+          >
+        </div>
+
+        <label>Contraseña</label>
+
+        <div class="campo">
+          <span>🔒</span>
+
+          <input
+            [type]="mostrarPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Ingresa tu contraseña"
+            required
+          >
+
+          <button
+            type="button"
+            class="mostrar"
+            (click)="mostrarPassword = !mostrarPassword">
+            {{ mostrarPassword ? 'Ocultar' : 'Ver' }}
+          </button>
+        </div>
+
+        <p class="error" *ngIf="error">
+          {{ error }}
+        </p>
+
+        <button
+          type="submit"
+          class="btn-login"
+          [disabled]="cargando">
+
+          {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+
+        </button>
+
+      </form>
+
+      <p class="pie">
+        NULMETRO © 2026
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

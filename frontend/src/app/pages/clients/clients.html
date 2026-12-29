@@ -1,0 +1,170 @@
+
+<div class="page-container">
+
+  <div class="breadcrumb">
+    <span>Panel principal</span>
+    <span>/</span>
+    <strong>Clientes</strong>
+  </div>
+
+  <section class="form-card">
+
+    <div class="section-title">
+      <div>
+        <h1>{{ editando ? 'EDITAR CLIENTE' : 'CREAR CLIENTE' }}</h1>
+        <p>Registra y administra la información de tus clientes.</p>
+      </div>
+      <div class="client-icon">♙</div>
+    </div>
+
+    <form (ngSubmit)="guardarCliente()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Nombres:</label>
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="formulario.nombre"
+            placeholder="Nombres"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Apellidos:</label>
+          <input
+            type="text"
+            name="apellido"
+            [(ngModel)]="formulario.apellido"
+            placeholder="Apellidos"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Celular:</label>
+          <input
+            type="tel"
+            name="telefono"
+            [(ngModel)]="formulario.telefono"
+            placeholder="0991122334"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Domicilio:</label>
+          <input
+            type="text"
+            name="direccion"
+            [(ngModel)]="formulario.direccion"
+            placeholder="Dirección"
+            required>
+        </div>
+
+      </div>
+
+      @if (error) {
+        <div class="alert error">{{ error }}</div>
+      }
+
+      @if (mensaje) {
+        <div class="alert success">{{ mensaje }}</div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn-create">
+          {{ editando ? 'ACTUALIZAR' : 'CREAR' }}
+        </button>
+
+        @if (editando) {
+          <button
+            type="button"
+            class="btn-clear"
+            (click)="limpiarFormulario()">
+            CANCELAR
+          </button>
+        }
+      </div>
+
+    </form>
+  </section>
+
+  <section class="list-card">
+
+    <div class="list-heading">
+      <div>
+        <h2>CLIENTES REGISTRADOS</h2>
+        <p>Consulta y administra los clientes del sistema.</p>
+      </div>
+
+      <div class="total">
+        Total de clientes: <strong>{{ clientes.length }}</strong>
+      </div>
+    </div>
+
+    <div class="search">
+      <input
+        type="text"
+        [(ngModel)]="buscando"
+        [ngModelOptions]="{standalone: true}"
+        placeholder="Buscar cliente...">
+    </div>
+
+    <div class="table-responsive">
+
+      <table>
+        <thead>
+          <tr>
+ <th>NOMBRE </th>
+<th>CELULAR</th>
+<th>DOMICILIO</th>
+<th>ACCIONES</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (cliente of clientesFiltrados; track cliente.id) {
+            <tr>
+              <td>
+  <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
+</td>
+<td>{{ cliente.telefono }}</td>
+<td>{{ cliente.direccion }}</td>
+
+              <td>
+                <div class="actions">
+                  <button
+                    type="button"
+                    class="btn-edit"
+                    (click)="editarCliente(cliente)">
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-delete"
+                    (click)="eliminarCliente(cliente.id)">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">
+                No hay clientes registrados.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+
+    @if (cargando) {
+      <p class="empty">Cargando clientes...</p>
+    }
+
+  </section>
+
+</div>

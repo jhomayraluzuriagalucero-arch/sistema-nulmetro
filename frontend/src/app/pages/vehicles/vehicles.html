@@ -1,0 +1,259 @@
+<div class="pagina-vehiculos">
+
+  <!-- FORMULARIO -->
+  <div class="panel">
+
+    <h2>
+      {{ editando ? 'Editar Vehículo' : 'Crear Vehículo' }}
+    </h2>
+
+    <form (ngSubmit)="guardarVehiculo()">
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label>Número de unidad</label>
+          <input
+            type="number"
+            name="unidad"
+            [(ngModel)]="formulario.unidad"
+            min="1"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Marca</label>
+          <select
+            name="marcaId"
+            [(ngModel)]="formulario.marcaId"
+            required
+          >
+            <option [ngValue]="0">Seleccione una marca</option>
+
+            <option
+              *ngFor="let marca of marcas"
+              [ngValue]="marca.id"
+            >
+              {{ marca.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Modelo</label>
+          <input
+            type="text"
+            name="modelo"
+            [(ngModel)]="formulario.modelo"
+            placeholder="Ej. NPR"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Placa</label>
+          <input
+            type="text"
+            name="placa"
+            [(ngModel)]="formulario.placa"
+            placeholder="Ej. ABC1234"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Año</label>
+          <input
+            type="number"
+            name="anio"
+            [(ngModel)]="formulario.anio"
+            min="1900"
+            [max]="2040"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label>Combustible</label>
+          <select
+            name="combustible"
+            [(ngModel)]="formulario.combustible"
+            required
+          >
+            <option value="">Seleccione combustible</option>
+            <option value="Diésel">Diésel</option>
+            <option value="Gasolina">Gasolina</option>
+            <option value="Eléctrico">Eléctrico</option>
+            <option value="Híbrido">Híbrido</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="botones-formulario">
+
+        <button
+          type="submit"
+          class="btn-guardar"
+          [disabled]="guardando"
+        >
+          {{
+            guardando
+              ? 'Guardando...'
+              : editando
+                ? 'Actualizar'
+                : 'Registrar vehículo'
+          }}
+        </button>
+
+        <button
+          *ngIf="editando"
+          type="button"
+          class="btn-cancelar"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar
+        </button>
+
+      </div>
+
+    </form>
+
+    <div class="mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="panel">
+
+    <div class="titulo-tabla">
+      <h2>Listado de vehículos</h2>
+
+      <span>
+        Total registrados: {{ vehiculos.length }}
+      </span>
+    </div>
+
+    <div class="tabla-contenedor">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Unidad</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Placa</th>
+            <th>Año</th>
+            <th>Combustible</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let vehiculo of vehiculosPaginados">
+
+            <td>{{ vehiculo.id }}</td>
+            <td>{{ vehiculo.unidad }}</td>
+            <td>{{ vehiculo.marca?.nombre || 'Sin marca' }}</td>
+            <td>{{ vehiculo.modelo || '-' }}</td>
+            <td>{{ vehiculo.placa }}</td>
+            <td>{{ vehiculo.anio || '-' }}</td>
+            <td>{{ vehiculo.combustible || '-' }}</td>
+
+            <td>
+              <span
+                class="estado"
+                [class.ocupado]="vehiculo.estado === 'EN_CARRERA'"
+              >
+                {{ vehiculo.estado }}
+              </span>
+            </td>
+
+            <td class="acciones">
+
+              <button
+                type="button"
+                class="btn-editar"
+                [disabled]="vehiculo.estado === 'EN_CARRERA'"
+                (click)="editarVehiculo(vehiculo)"
+              >
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-eliminar"
+                [disabled]="vehiculo.estado === 'EN_CARRERA'"
+                (click)="eliminarVehiculo(vehiculo)"
+              >
+                Eliminar
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="vehiculos.length === 0">
+            <td colspan="9" class="vacio">
+              No existen vehículos registrados.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <div class="paginacion" *ngIf="vehiculos.length > 0">
+
+      <span>
+        Página {{ paginaActual }} de {{ totalPaginas }}
+      </span>
+
+      <div class="paginas">
+
+        <button
+          type="button"
+          (click)="cambiarPagina(paginaActual - 1)"
+          [disabled]="paginaActual === 1"
+        >
+          Anterior
+        </button>
+
+        <button
+          type="button"
+          *ngFor="let pagina of paginas"
+          [class.activa]="paginaActual === pagina"
+          (click)="cambiarPagina(pagina)"
+        >
+          {{ pagina }}
+        </button>
+
+        <button
+          type="button"
+          (click)="cambiarPagina(paginaActual + 1)"
+          [disabled]="paginaActual === totalPaginas"
+        >
+          Siguiente
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,118 @@
+
+<div class="dashboard">
+
+  <div class="welcome">
+    <div>
+      <h1>Panel de administración</h1>
+      <p>Bienvenido al sistema de gestión de NULMETRO.</p>
+    </div>
+
+    <div class="date">
+      <i class="bi bi-calendar3"></i>
+      Gestión general
+    </div>
+  </div>
+
+  <h3 class="section-title">Resumen general</h3>
+
+  @if (cargando) {
+    <p class="loading">Cargando información del sistema...</p>
+  }
+
+  @if (error) {
+    <div class="alert error">{{ error }}</div>
+  }
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-car-front-fill"></i>
+      </div>
+      <div>
+        <span>Total de carreras</span>
+        <h2>{{ totalCarreras }}</h2>
+        <small>Registradas en el sistema</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <span>Total de clientes</span>
+        <h2>{{ totalClientes }}</h2>
+        <small>Clientes registrados</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bi bi-truck-front-fill"></i>
+      </div>
+      <div>
+        <span>Vehículos</span>
+        <h2>{{ totalVehiculos }}</h2>
+        <small>Vehículos registrados</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-person-badge-fill"></i>
+      </div>
+      <div>
+        <span>Conductores</span>
+        <h2>0</h2>
+        <small>Conductores registrados</small>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-grid">
+
+    <div class="dashboard-panel">
+      <h3>Estado de los vehículos</h3>
+      <p>Resumen de disponibilidad de unidades.</p>
+
+      <div class="activity-item">
+        <span>Vehículos disponibles</span>
+        <strong>{{ vehiculosDisponibles }}</strong>
+      </div>
+
+      <div class="activity-item">
+        <span>Vehículos en carrera</span>
+        <strong>{{ vehiculosEnCarrera }}</strong>
+      </div>
+
+    </div>
+
+    <div class="dashboard-panel">
+      <h3>Accesos rápidos</h3>
+      <p>Accede rápidamente a los módulos.</p>
+
+      <a routerLink="/clientes" class="quick-link">
+        <i class="bi bi-person-plus-fill"></i>
+        Registrar cliente
+        <i class="bi bi-arrow-right"></i>
+      </a>
+
+      <a routerLink="/carreras" class="quick-link">
+        <i class="bi bi-plus-circle-fill"></i>
+        Registrar carrera
+        <i class="bi bi-arrow-right"></i>
+      </a>
+
+      <a routerLink="/vehicles" class="quick-link">
+        <i class="bi bi-truck"></i>
+        Administrar vehículos
+        <i class="bi bi-arrow-right"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

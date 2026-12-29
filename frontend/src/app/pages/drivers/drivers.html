@@ -1,0 +1,262 @@
+
+<div class="drivers-page">
+
+  <div class="page-title">
+    <h2>CONDUCTORES</h2>
+  </div>
+
+  @if (mensaje) {
+    <div class="alerta exito">{{ mensaje }}</div>
+  }
+
+  @if (error && !mostrarFormulario) {
+    <div class="alerta error">{{ error }}</div>
+  }
+
+  @if (mostrarFormulario) {
+    <section class="formulario-panel">
+      <div class="formulario-titulo">
+        <h3>{{ editando ? 'EDITAR CONDUCTOR' : 'CREAR CONDUCTOR' }}</h3>
+        <button type="button" class="cerrar" (click)="cancelarFormulario()">×</button>
+      </div>
+
+      @if (error) {
+        <div class="alerta error">{{ error }}</div>
+      }
+
+      <form (ngSubmit)="guardarConductor()">
+        <div class="form-grid">
+
+          <div class="campo">
+            <label>Nombres *</label>
+            <input
+              type="text"
+              name="nombres"
+              [(ngModel)]="conductor.nombres"
+              placeholder="Ingrese los nombres"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label>Apellidos</label>
+            <input
+              type="text"
+              name="apellidos"
+              [(ngModel)]="conductor.apellidos"
+              placeholder="Ingrese los apellidos"
+            />
+          </div>
+
+          <div class="campo">
+            <label>Cédula *</label>
+            <input
+              type="text"
+              name="cedula"
+              [(ngModel)]="conductor.cedula"
+              maxlength="10"
+              placeholder="Ingrese la cédula"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label>Celular</label>
+            <input
+              type="text"
+              name="telefono"
+              [(ngModel)]="conductor.telefono"
+              maxlength="20"
+              placeholder="Ingrese el celular"
+            />
+          </div>
+
+          <div class="campo">
+            <label>Dirección</label>
+            <input
+              type="text"
+              name="direccion"
+              [(ngModel)]="conductor.direccion"
+              placeholder="Ingrese la dirección"
+            />
+          </div>
+
+          <div class="campo">
+            <label>Licencia</label>
+            <input
+              type="text"
+              name="licencia"
+              [(ngModel)]="conductor.licencia"
+              placeholder="Número de licencia"
+            />
+          </div>
+
+          <div class="campo">
+            <label>Carro asignado</label>
+            <select name="vehiculoId" [(ngModel)]="conductor.vehiculoId">
+              <option value="">Sin vehículo asignado</option>
+              @for (vehiculo of vehiculos; track vehiculo.id) {
+                <option [value]="vehiculo.id">
+                  Unidad {{ vehiculo.unidad }} - {{ vehiculo.placa }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="campo">
+            <label>Estado</label>
+            <select name="estado" [(ngModel)]="conductor.estado">
+              <option [ngValue]="true">Activo</option>
+              <option [ngValue]="false">Inactivo</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="formulario-acciones">
+          <button type="button" class="btn-cancelar" (click)="cancelarFormulario()">
+            CANCELAR
+          </button>
+
+          <button type="submit" class="btn-guardar" [disabled]="guardando">
+            {{ guardando ? 'GUARDANDO...' : (editando ? 'ACTUALIZAR' : 'GUARDAR CONDUCTOR') }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="tabla-panel">
+
+    <div class="tabla-cabecera">
+      <input
+        type="text"
+        class="buscador"
+        placeholder="Buscar"
+        [(ngModel)]="buscar"
+        (ngModelChange)="buscarConductor()"
+        name="buscar"
+      />
+
+      <button
+        type="button"
+        class="btn-crear"
+        (click)="abrirFormulario()"
+      >
+        CREAR<br />CONDUCTOR
+      </button>
+    </div>
+
+    <div class="tabla-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Cédula</th>
+            <th>Nombre</th>
+            <th>Celular</th>
+            <th>Dirección</th>
+            <th>Estado</th>
+            <th>Carro</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of conductoresPaginados; track item.id) {
+            <tr>
+              <td>{{ item.cedula }}</td>
+              <td class="nombre">{{ nombreCompleto(item) }}</td>
+              <td>{{ item.telefono || '—' }}</td>
+              <td>{{ item.direccion || '—' }}</td>
+
+              <td class="estado-celda">
+                @if (item.estado) {
+                  <span class="estado activo" title="Activo">✓</span>
+                } @else {
+                  <span class="estado inactivo" title="Inactivo">⊗</span>
+                }
+              </td>
+
+              <td>{{ item.vehiculo?.placa || '—' }}</td>
+
+              <td class="acciones">
+                <button
+                  type="button"
+                  class="btn-editar"
+                  title="Editar conductor"
+                  (click)="editarConductor(item)"
+                >
+                  <span class="icono-editar">✎</span>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="sin-registros">
+                No se encontraron conductores registrados.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginacion">
+      <span class="texto-paginacion">
+        Mostrando {{ desde }} a {{ hasta }} de
+        {{ conductoresFiltrados.length }} Conductores
+      </span>
+
+      <button
+        type="button"
+        class="pagina-flecha"
+        (click)="cambiarPagina(1)"
+        [disabled]="paginaActual === 1"
+      >«</button>
+
+      <button
+        type="button"
+        class="pagina-flecha"
+        (click)="cambiarPagina(paginaActual - 1)"
+        [disabled]="paginaActual === 1"
+      >‹</button>
+
+      @for (pagina of paginas; track pagina) {
+        <button
+          type="button"
+          class="pagina-numero"
+          [class.seleccionada]="paginaActual === pagina"
+          (click)="cambiarPagina(pagina)"
+        >
+          {{ pagina }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="pagina-flecha"
+        (click)="cambiarPagina(paginaActual + 1)"
+        [disabled]="paginaActual === totalPaginas"
+      >›</button>
+
+      <button
+        type="button"
+        class="pagina-flecha"
+        (click)="cambiarPagina(totalPaginas)"
+        [disabled]="paginaActual === totalPaginas"
+      >»</button>
+
+      <select
+        class="cantidad-registros"
+        [(ngModel)]="registrosPorPagina"
+        (ngModelChange)="cambiarPagina(1)"
+        name="cantidadRegistros"
+      >
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+      </select>
+    </div>
+
+  </section>
+</div>

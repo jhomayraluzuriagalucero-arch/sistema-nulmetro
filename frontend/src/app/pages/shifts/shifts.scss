@@ -1,0 +1,179 @@
+.pagina {
+  padding: 25px;
+  background: #f5f7f6;
+  min-height: 100vh;
+}
+
+.encabezado {
+  margin-bottom: 22px;
+
+  h2 {
+    color: #244b38;
+    margin: 0 0 7px;
+    font-size: 25px;
+  }
+
+  p {
+    color: #777;
+    margin: 0;
+  }
+}
+
+.tarjeta {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    color: #315b43;
+    margin: 0 0 20px;
+    font-size: 19px;
+  }
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  label {
+    font-weight: 600;
+    color: #444;
+  }
+
+  input,
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #d5dcd7;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #39845b;
+  }
+}
+
+.botones-formulario {
+  display: flex;
+  gap: 9px;
+  margin-top: 22px;
+
+  button {
+    background: #39845b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 19px;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-cancelar {
+    background: #777;
+  }
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+
+  th {
+    background: #315b43;
+    color: white;
+    padding: 13px;
+    text-align: left;
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #e6e9e7;
+    color: #444;
+  }
+
+  tbody tr:hover {
+    background: #f5f9f6;
+  }
+}
+
+.acciones {
+  white-space: nowrap;
+
+  button {
+    border: none;
+    border-radius: 4px;
+    color: white;
+    padding: 7px 11px;
+    cursor: pointer;
+    margin-right: 5px;
+  }
+
+  .btn-editar {
+    background: #3984ed;
+  }
+
+  .btn-eliminar {
+    background: #d9534f;
+  }
+}
+
+.sin-datos {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+
+.alerta {
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.exito {
+  background: #e4f4e9;
+  color: #28663c;
+}
+
+.error {
+  background: #fde8e7;
+  color: #a52c28;
+}
+
+@media (max-width: 850px) {
+  .formulario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .pagina {
+    padding: 14px;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}

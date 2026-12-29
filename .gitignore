@@ -1,0 +1,23 @@
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Archivos de entorno y contraseñas
+.env
+.env.*
+!.env.example
+
+# Archivos generados
+dist/
+**/dist/
+.angular/
+coverage/
+
+# Registros
+*.log
+npm-debug.log*
+
+# Archivos temporales
+.DS_Store
+Thumbs.db

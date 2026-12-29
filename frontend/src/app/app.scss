@@ -1,0 +1,42 @@
+.system-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #cddfdb;
+  padding: 10px;
+  gap: 15px;
+}
+
+app-sidebar {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 36px;
+  background: #f8f9fa;
+  border-radius: 7px;
+  padding: 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  margin-bottom: 14px;
+
+  a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+  }
+}
+
+.page-content {
+  background: white;
+  border-radius: 6px;
+  min-height: calc(100vh - 70px);
+  padding: 12px;
+}
