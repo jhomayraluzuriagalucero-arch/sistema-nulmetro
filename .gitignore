@@ -21,3 +21,6 @@ npm-debug.log*
 # Archivos temporales
 .DS_Store
 Thumbs.db
+# Copias de seguridad de la base de datos
+*.dump
+*.backup
