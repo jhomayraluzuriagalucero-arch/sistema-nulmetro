@@ -4,7 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between } from 'typeorm';
 
 import { Career } from '../careers/careers.entity';
-import { Associate } from '../associates/associates.entity';
+import { Driver } from '../drivers/drivers.entity';
 
 @Injectable()
 export class ReportsService {
@@ -12,8 +12,8 @@ export class ReportsService {
     @InjectRepository(Career)
     private careerRepository: Repository<Career>,
 
-    @InjectRepository(Associate)
-    private associateRepository: Repository<Associate>,
+    @InjectRepository(Driver)
+    private driverRepository: Repository<Driver>,
   ) {}
 
   async obtenerReportePorUnidad(mes: string) {
@@ -28,14 +28,17 @@ export class ReportsService {
 
     const carreras = await this.careerRepository.find({
       where: {
-        fecha: Between(fechaInicio, new Date(fechaFin.getTime() - 1)),
+        fecha: Between(
+          fechaInicio,
+          new Date(fechaFin.getTime() - 1),
+        ),
       },
       relations: {
         vehiculo: true,
       },
     });
 
-    // Excluir carreras canceladas
+    // Excluir carreras canceladas o anuladas
     const carrerasValidas = carreras.filter((carrera) => {
       const estado = String(carrera.estado || '')
         .normalize('NFD')
@@ -46,7 +49,12 @@ export class ReportsService {
         && !estado.includes('ANUL');
     });
 
-    const asociados = await this.associateRepository.find();
+    // Obtener conductores y sus vehículos asignados
+    const conductores = await this.driverRepository.find({
+      relations: {
+        vehiculo: true,
+      },
+    });
 
     const reporte = new Map<number, any>();
 
@@ -58,25 +66,15 @@ export class ReportsService {
       const unidad = Number(vehiculo.unidad);
 
       if (!reporte.has(unidad)) {
-        const socio = asociados.find(
-          (a) => Number(a.numeroUnidad) === unidad,
+        // Buscar el conductor asignado a este vehículo
+        const conductor = conductores.find(
+          (d) => Number(d.vehiculo?.id) === Number(vehiculo.id)
+            && d.estado === true,
         );
 
-        const partes = String(socio?.nombres || 'Sin socio')
-          .trim()
-          .split(/\s+/);
-
-        const apellidos = partes.length > 2
-          ? partes.slice(-2).join(' ')
-          : '';
-
-        const nombres = partes.length > 2
-          ? partes.slice(0, -2).join(' ')
-          : partes.join(' ');
-
         reporte.set(unidad, {
-          socioNombre: nombres,
-          socioApellido: apellidos,
+          conductorNombre: conductor?.nombres || 'Sin conductor',
+          conductorApellido: conductor?.apellidos || '',
           unidad,
           totalCarreras: 0,
         });

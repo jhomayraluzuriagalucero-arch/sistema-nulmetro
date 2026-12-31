@@ -79,6 +79,7 @@ export class Reports implements OnInit {
 
     this.cargando = true;
     this.error = '';
+    this.mensaje = '';
 
     const params = new HttpParams().set('mes', this.mes);
 
@@ -138,8 +139,8 @@ export class Reports implements OnInit {
     pdf.text(`Total de unidades: ${unidades.length}`, 14, 44);
 
     const filas = unidades.map(item => [
-      item.socioNombre || 'Sin socio',
-      item.socioApellido || '',
+      item.conductorNombre || 'Sin conductor',
+      item.conductorApellido || '',
       String(item.unidad),
       String(item.totalCarreras)
     ]);
@@ -154,8 +155,8 @@ export class Reports implements OnInit {
     autoTable(pdf, {
       startY: 52,
       head: [[
-        'Socio nombre',
-        'Socio apellido',
+        'Nombre del conductor',
+        'Apellido del conductor',
         'Unidad',
         'Total carreras'
       ]],
@@ -172,8 +173,10 @@ export class Reports implements OnInit {
         fontStyle: 'bold'
       },
       didParseCell: data => {
-        if (data.section === 'body' &&
-            data.row.index === filas.length - 1) {
+        if (
+          data.section === 'body' &&
+          data.row.index === filas.length - 1
+        ) {
           data.cell.styles.fontStyle = 'bold';
           data.cell.styles.fillColor = [225, 239, 230];
         }

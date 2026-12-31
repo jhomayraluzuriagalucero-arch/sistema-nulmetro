@@ -5,7 +5,7 @@
     <div class="encabezado-reporte">
       <div>
         <h2>REPORTE DEL MES</h2>
-        <p>Resumen mensual de carreras por unidad y socio.</p>
+        <p>Resumen mensual de carreras por unidad y conductor.</p>
       </div>
     </div>
 
@@ -61,8 +61,8 @@
       <table>
         <thead>
           <tr>
-            <th>Socio nombre</th>
-            <th>Socio apellido</th>
+            <th>Nombre del conductor</th>
+            <th>Apellido del conductor</th>
             <th>Unidad</th>
             <th>Total carreras</th>
           </tr>
@@ -70,8 +70,8 @@
 
         <tbody>
           <tr *ngFor="let item of unidades">
-            <td>{{ item.socioNombre }}</td>
-            <td>{{ item.socioApellido }}</td>
+            <td>{{ item.conductorNombre }}</td>
+            <td>{{ item.conductorApellido }}</td>
             <td class="unidad">{{ item.unidad }}</td>
             <td class="total-carreras">
               {{ item.totalCarreras }}
