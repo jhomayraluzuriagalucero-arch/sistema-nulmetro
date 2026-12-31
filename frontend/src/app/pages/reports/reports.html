@@ -1,18 +1,24 @@
 
 <div class="pagina">
-
   <section class="tarjeta">
 
-    <h2>REPORTE DE CARRERAS</h2>
+    <div class="encabezado-reporte">
+      <div>
+        <h2>REPORTE DEL MES</h2>
+        <p>Resumen mensual de carreras por unidad y socio.</p>
+      </div>
+    </div>
 
     <div class="filtros">
-      <label>SELECCIONE FILTRO MES:</label>
-
-      <input
-        type="month"
-        name="mes"
-        [(ngModel)]="mes"
-      />
+      <div class="campo-mes">
+        <label for="mes">SELECCIONE EL MES:</label>
+        <input
+          id="mes"
+          type="month"
+          name="mes"
+          [(ngModel)]="mes"
+        />
+      </div>
 
       <button
         class="btn-generar"
@@ -24,7 +30,7 @@
       <button
         class="btn-pdf"
         (click)="generarPDF()"
-        [disabled]="cargando || total === 0">
+        [disabled]="cargando || unidades.length === 0">
         Descargar PDF
       </button>
     </div>
@@ -39,81 +45,54 @@
 
     <p *ngIf="cargando">Cargando información...</p>
 
+    <div class="resumen" *ngIf="!cargando && unidades.length > 0">
+      <div class="resumen-card">
+        <span>Total de unidades</span>
+        <strong>{{ totalUnidades }}</strong>
+      </div>
+
+      <div class="resumen-card">
+        <span>Total general de carreras</span>
+        <strong>{{ totalGeneral }}</strong>
+      </div>
+    </div>
+
     <div class="tabla-contenedor" *ngIf="!cargando">
       <table>
         <thead>
           <tr>
-            <th>Fecha</th>
-            <th>Cliente</th>
-            <th>Vehículo</th>
-            <th>Estado</th>
-            <th>Destino</th>
-            <th>Sector</th>
-            <th>Costo</th>
-            <th>Turno</th>
+            <th>Socio nombre</th>
+            <th>Socio apellido</th>
+            <th>Unidad</th>
+            <th>Total carreras</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr *ngFor="let carrera of carreras">
-            <td>{{ carrera.fecha | date:'dd/MM/yyyy - HH:mm:ss' }}</td>
-            <td>{{ nombreCliente(carrera) }}</td>
-            <td>{{ nombreVehiculo(carrera) }}</td>
-            <td class="estado">{{ carrera.estado }}</td>
-            <td>{{ carrera.ubicacion }}</td>
-            <td>{{ carrera.sector }}</td>
-            <td>{{ carrera.precio | number:'1.0-2' }}</td>
-            <td>—</td>
+          <tr *ngFor="let item of unidades">
+            <td>{{ item.socioNombre }}</td>
+            <td>{{ item.socioApellido }}</td>
+            <td class="unidad">{{ item.unidad }}</td>
+            <td class="total-carreras">
+              {{ item.totalCarreras }}
+            </td>
           </tr>
 
-          <tr *ngIf="carreras.length === 0">
-            <td colspan="8" class="sin-datos">
-              No existen carreras para este mes.
+          <tr *ngIf="unidades.length === 0">
+            <td colspan="4" class="sin-datos">
+              No existen carreras para el mes seleccionado.
             </td>
           </tr>
         </tbody>
+
+        <tfoot *ngIf="unidades.length > 0">
+          <tr>
+            <td colspan="3">TOTAL GENERAL</td>
+            <td>{{ totalGeneral }}</td>
+          </tr>
+        </tfoot>
       </table>
     </div>
 
-    <div class="paginacion" *ngIf="total > 0">
-      <span>
-        Mostrando {{ (pagina - 1) * limite + 1 }}
-        a {{ pagina * limite > total ? total : pagina * limite }}
-        de {{ total }} carreras realizadas.
-      </span>
-
-      <button (click)="cambiarPagina(1)" [disabled]="pagina === 1">
-        «
-      </button>
-
-      <button (click)="cambiarPagina(pagina - 1)" [disabled]="pagina === 1">
-        ‹
-      </button>
-
-      <span class="numero-pagina">{{ pagina }}</span>
-
-      <button
-        (click)="cambiarPagina(pagina + 1)"
-        [disabled]="pagina >= totalPaginas">
-        ›
-      </button>
-
-      <button
-        (click)="cambiarPagina(totalPaginas)"
-        [disabled]="pagina >= totalPaginas">
-        »
-      </button>
-
-      <select
-        [(ngModel)]="limite"
-        name="limite"
-        (change)="cambiarLimite()">
-        <option [ngValue]="10">10</option>
-        <option [ngValue]="25">25</option>
-        <option [ngValue]="50">50</option>
-      </select>
-    </div>
-
   </section>
-
 </div>

@@ -1,13 +1,16 @@
 
 <div class="careers-page">
 
+  <!-- ENCABEZADO -->
   <div class="breadcrumb">
     <span>Panel principal</span>
     <span>/</span>
     <strong>Carreras</strong>
   </div>
 
+  <!-- FORMULARIO DE CARRERAS -->
   <section class="form-card">
+
     <div class="section-heading">
       <div>
         <h2>CREAR CARRERA</h2>
@@ -20,6 +23,7 @@
 
       <div class="form-grid">
 
+        <!-- UBICACIÓN -->
         <div class="field">
           <label>Ubicación del cliente *</label>
           <input
@@ -31,16 +35,7 @@
           />
         </div>
 
-        <div class="field">
-          <label>Sector *</label>
-          <select name="sector" [(ngModel)]="carrera.sector" required>
-            <option value="">Seleccione un sector</option>
-            @for (sector of sectores; track sector) {
-              <option [value]="sector">{{ sector }}</option>
-            }
-          </select>
-        </div>
-
+        <!-- DESCRIPCIÓN -->
         <div class="field">
           <label>Descripción (opcional)</label>
           <input
@@ -51,6 +46,7 @@
           />
         </div>
 
+        <!-- PRECIO -->
         <div class="field">
           <label>Precio de la carrera ($) *</label>
           <input
@@ -64,54 +60,152 @@
           />
         </div>
 
-        <div class="field">
-          <label>Cliente *</label>
-          <select name="clienteId" [(ngModel)]="carrera.clienteId" required>
-            <option value="">Seleccione un cliente</option>
-            @for (cliente of clientes; track cliente.id) {
-              <option [value]="cliente.id">
-                {{ nombreCliente(cliente) }}
-              </option>
+        <!-- CLIENTES: LISTA DESPLEGABLE CON BUSCADOR -->
+        <div class="field client-field">
+
+          <label>Seleccionar cliente *</label>
+
+          <div class="client-dropdown">
+
+            <button
+              type="button"
+              class="client-toggle"
+              (click)="mostrarClientes()"
+            >
+              <span>
+                <i class="bi bi-person-circle"></i>
+
+                {{ carrera.clienteId
+                  ? busquedaCliente
+                  : 'Seleccionar un cliente' }}
+              </span>
+
+              <i
+                class="bi"
+                [class.bi-chevron-up]="abrirListaClientes"
+                [class.bi-chevron-down]="!abrirListaClientes">
+              </i>
+            </button>
+
+            @if (abrirListaClientes) {
+
+              <div class="client-menu">
+
+                <!-- BUSCADOR -->
+                <div class="client-search-box">
+                  <i class="bi bi-search"></i>
+
+                  <input
+                    type="text"
+                    name="busquedaCliente"
+                    [(ngModel)]="busquedaCliente"
+                    (ngModelChange)="filtrarClientes()"
+                    placeholder="Buscar cliente por nombre o apellido..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <!-- LISTA DE CLIENTES -->
+                <div class="client-options">
+
+                  @for (cliente of clientesFiltrados; track cliente.id) {
+
+                    <button
+                      type="button"
+                      class="client-option"
+                      (click)="seleccionarCliente(cliente)"
+                    >
+                      <i class="bi bi-person-circle"></i>
+
+                      <span>
+                        {{ nombreCliente(cliente) }}
+                      </span>
+
+                      @if (cliente.id == carrera.clienteId) {
+                        <i class="bi bi-check-circle-fill selected-icon"></i>
+                      }
+
+                    </button>
+
+                  } @empty {
+
+                    <div class="client-empty">
+                      <i class="bi bi-search"></i>
+                      No se encontraron clientes.
+                    </div>
+
+                  }
+
+                </div>
+              </div>
+
             }
-          </select>
+
+          </div>
         </div>
 
+        <!-- VEHÍCULO -->
         <div class="field">
           <label>Vehículo (opcional)</label>
-          <select name="vehiculoId" [(ngModel)]="carrera.vehiculoId">
+
+          <select
+            name="vehiculoId"
+            [(ngModel)]="carrera.vehiculoId"
+          >
             <option value="">Sin asignar vehículo</option>
+
             @for (vehiculo of vehiculosDisponibles; track vehiculo.id) {
               <option [value]="vehiculo.id">
                 Unidad {{ vehiculo.unidad }} - {{ vehiculo.placa }}
               </option>
             }
+
           </select>
         </div>
 
       </div>
 
+      <!-- MENSAJES -->
       @if (mensaje) {
-        <div class="alert success">{{ mensaje }}</div>
+        <div class="alert success">
+          <i class="bi bi-check-circle"></i>
+          {{ mensaje }}
+        </div>
       }
 
       @if (error) {
-        <div class="alert error">{{ error }}</div>
+        <div class="alert error">
+          <i class="bi bi-exclamation-circle"></i>
+          {{ error }}
+        </div>
       }
 
+      <!-- BOTONES -->
       <div class="form-actions">
-        <button type="button" class="btn-clear" (click)="limpiarFormulario()">
+
+        <button
+          type="button"
+          class="btn-clear"
+          (click)="limpiarFormulario()"
+        >
           LIMPIAR
         </button>
 
-        <button type="submit" class="btn-create" [disabled]="guardando">
+        <button
+          type="submit"
+          class="btn-create"
+          [disabled]="guardando"
+        >
           {{ guardando ? 'GUARDANDO...' : 'CREAR CARRERA' }}
         </button>
+
       </div>
 
     </form>
+
   </section>
 
-  <!-- SECCIÓN DE VEHÍCULOS ARRASTRABLES -->
+  <!-- CONTROL DE VEHÍCULOS -->
   <section class="vehicles-section">
 
     <div class="section-heading">
@@ -129,6 +223,7 @@
         (dragover)="permitirSoltar($event)"
         (drop)="soltarVehiculo('DISPONIBLE')"
       >
+
         <h3>
           VEHÍCULOS DISPONIBLES
           <span>{{ vehiculosDisponibles.length }}</span>
@@ -137,12 +232,14 @@
         <div class="vehicle-list">
 
           @for (vehiculo of vehiculosDisponibles; track vehiculo.id) {
+
             <div
               class="vehicle-item available"
               draggable="true"
               (dragstart)="arrastrarVehiculo(vehiculo)"
               (dragend)="vehiculoArrastrado = null"
             >
+
               <div class="unit-number">
                 Unidad {{ vehiculo.unidad }}
               </div>
@@ -155,12 +252,15 @@
                 <span></span>
                 Disponible
               </div>
+
             </div>
+
           } @empty {
             <p class="empty">No hay vehículos disponibles.</p>
           }
 
         </div>
+
       </div>
 
       <!-- VEHÍCULOS EN CARRERA -->
@@ -169,6 +269,7 @@
         (dragover)="permitirSoltar($event)"
         (drop)="soltarVehiculo('EN_CARRERA')"
       >
+
         <h3>
           VEHÍCULOS EN CARRERA
           <span>{{ vehiculosEnCarrera.length }}</span>
@@ -177,12 +278,14 @@
         <div class="vehicle-list">
 
           @for (vehiculo of vehiculosEnCarrera; track vehiculo.id) {
+
             <div
               class="vehicle-item busy"
               draggable="true"
               (dragstart)="arrastrarVehiculo(vehiculo)"
               (dragend)="vehiculoArrastrado = null"
             >
+
               <div class="unit-number">
                 Unidad {{ vehiculo.unidad }}
               </div>
@@ -195,18 +298,23 @@
                 <span></span>
                 En carrera
               </div>
+
             </div>
+
           } @empty {
             <p class="empty">No hay vehículos en carrera.</p>
           }
 
         </div>
+
       </div>
 
     </div>
 
     @if (actualizandoVehiculo) {
-      <p class="vehicle-message">Actualizando estado del vehículo...</p>
+      <p class="vehicle-message">
+        Actualizando estado del vehículo...
+      </p>
     }
 
   </section>
@@ -215,6 +323,7 @@
   <section class="report-card">
 
     <div class="section-heading">
+
       <div>
         <h2>REPORTE DE CARRERAS</h2>
         <p>Consulta las carreras registradas.</p>
@@ -222,17 +331,19 @@
 
       <div class="total-box">
         Total de carreras:
-        <strong>{{ carreras.length }}</strong>
+        <strong>{{ totalCarreras }}</strong>
       </div>
+
     </div>
 
     <div class="table-container">
+
       <table>
+
         <thead>
           <tr>
             <th>CLIENTE</th>
             <th>UBICACIÓN</th>
-            <th>SECTOR</th>
             <th>VEHÍCULO</th>
             <th>ESTADO</th>
             <th>COSTO</th>
@@ -241,45 +352,70 @@
         </thead>
 
         <tbody>
-          @for (item of carreras; track item.id) {
-            <tr>
-              <td>{{ nombreCliente(item.cliente) }}</td>
-              <td>{{ item.ubicacion }}</td>
-              <td>{{ item.sector }}</td>
-              <td>{{ nombreVehiculo(item.vehiculo) }}</td>
-              <td>
-                <span class="status">{{ item.estado }}</span>
-              </td>
-              <td>{{ item.precio | currency:'USD' }}</td>
-              <td>
-                <button
-                  class="btn-edit"
-                  type="button"
-                  (click)="editarPrecio(item)"
-                >
-                  Editar precio
-                </button>
 
-                <button
-                  class="btn-delete"
-                  type="button"
-                  (click)="eliminarCarrera(item.id)"
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-          } @empty {
+          @for (item of carreras; track item.id) {
+
             <tr>
-              <td colspan="7" class="empty">
+
+              <td>{{ nombreCliente(item.cliente) }}</td>
+
+              <td>{{ item.ubicacion }}</td>
+
+              <td>{{ nombreVehiculo(item.vehiculo) }}</td>
+
+              <td>
+                <span class="status">
+                  {{ item.estado }}
+                </span>
+              </td>
+
+              <td class="price">
+                {{ item.precio | currency:'USD' }}
+              </td>
+
+              <td>
+                <div class="actions">
+
+                  <button
+                    class="btn-edit"
+                    type="button"
+                    (click)="editarPrecio(item)"
+                  >
+                    <i class="bi bi-pencil"></i>
+                    Editar
+                  </button>
+
+                  <button
+                    class="btn-delete"
+                    type="button"
+                    (click)="eliminarCarrera(item.id)"
+                  >
+                    <i class="bi bi-trash"></i>
+                    Eliminar
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="6" class="empty-table">
                 No se encontraron carreras registradas.
               </td>
             </tr>
+
           }
+
         </tbody>
+
       </table>
+
     </div>
 
   </section>
 
 </div>
+

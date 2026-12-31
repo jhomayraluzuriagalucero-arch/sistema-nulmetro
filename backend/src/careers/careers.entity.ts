@@ -12,17 +12,19 @@ import { Vehicle } from '../vehicles/vehicles.entity';
 
 @Entity('careers')
 export class Career {
+
   @PrimaryGeneratedColumn()
   id!: number;
 
   @Column({ type: 'varchar', length: 200 })
   ubicacion!: string;
 
-  @Column({ type: 'varchar', length: 100 })
-  sector!: string;
+  // Sector ahora es opcional
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  sector?: string | null;
 
   @Column({ type: 'varchar', length: 200, nullable: true })
-  descripcion?: string;
+  descripcion?: string | null;
 
   @Column({ type: 'double precision' })
   precio!: number;

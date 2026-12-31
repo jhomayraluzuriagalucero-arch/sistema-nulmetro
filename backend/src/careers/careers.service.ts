@@ -78,7 +78,6 @@ export class CareersService {
 
     const carrera = this.careerRepository.create({
       ubicacion: data.ubicacion,
-      sector: data.sector,
       descripcion: data.descripcion?.trim() || null,
       precio,
       estado: vehiculo ? 'CUBIERTA' : 'PENDIENTE',
@@ -108,10 +107,6 @@ export class CareersService {
 
     if (data.ubicacion !== undefined) {
       carrera.ubicacion = data.ubicacion;
-    }
-
-    if (data.sector !== undefined) {
-      carrera.sector = data.sector;
     }
 
     if (data.descripcion !== undefined) {
