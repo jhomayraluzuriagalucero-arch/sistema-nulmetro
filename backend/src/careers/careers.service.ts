@@ -50,6 +50,18 @@ export class CareersService {
       throw new NotFoundException('Cliente no encontrado');
     }
 
+    if (!data.ubicacion?.trim()) {
+      throw new BadRequestException(
+        'La ubicación del cliente es obligatoria',
+      );
+    }
+
+    if (!data.destino?.trim()) {
+      throw new BadRequestException(
+        'La segunda ubicación es obligatoria',
+      );
+    }
+
     let vehiculo: Vehicle | null = null;
 
     if (data.vehiculoId) {
@@ -77,14 +89,15 @@ export class CareersService {
     }
 
     const carrera = this.careerRepository.create({
-      ubicacion: data.ubicacion,
-      descripcion: data.descripcion?.trim() || null,
+      ubicacion: data.ubicacion.trim(),
+      destino: data.destino.trim(),
       precio,
       estado: vehiculo ? 'CUBIERTA' : 'PENDIENTE',
       cliente,
       vehiculo,
     });
 
+    // TypeORM genera automáticamente la fecha y hora
     const guardada = await this.careerRepository.save(carrera);
 
     if (vehiculo) {
@@ -106,11 +119,11 @@ export class CareersService {
     }
 
     if (data.ubicacion !== undefined) {
-      carrera.ubicacion = data.ubicacion;
+      carrera.ubicacion = data.ubicacion.trim();
     }
 
-    if (data.descripcion !== undefined) {
-      carrera.descripcion = data.descripcion?.trim() || null;
+    if (data.destino !== undefined) {
+      carrera.destino = data.destino?.trim() || null;
     }
 
     if (data.precio !== undefined) {
@@ -151,3 +164,4 @@ export class CareersService {
     };
   }
 }
+

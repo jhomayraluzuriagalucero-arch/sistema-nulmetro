@@ -23,26 +23,27 @@
 
       <div class="form-grid">
 
-        <!-- UBICACIÓN -->
+        <!-- UBICACIÓN DEL CLIENTE -->
         <div class="field">
           <label>Ubicación del cliente *</label>
           <input
             type="text"
             name="ubicacion"
             [(ngModel)]="carrera.ubicacion"
-            placeholder="Ingrese la ubicación"
+            placeholder="Ingrese la ubicación del cliente"
             required
           />
         </div>
 
-        <!-- DESCRIPCIÓN -->
+        <!-- SEGUNDA UBICACIÓN -->
         <div class="field">
-          <label>Descripción (opcional)</label>
+          <label>Ubicación *</label>
           <input
             type="text"
-            name="descripcion"
-            [(ngModel)]="carrera.descripcion"
-            placeholder="Descripción del destino"
+            name="destino"
+            [(ngModel)]="carrera.destino"
+            placeholder="Ingrese la segunda ubicación"
+            required
           />
         </div>
 
@@ -60,7 +61,7 @@
           />
         </div>
 
-        <!-- CLIENTES: LISTA DESPLEGABLE CON BUSCADOR -->
+        <!-- CLIENTES -->
         <div class="field client-field">
 
           <label>Seleccionar cliente *</label>
@@ -91,7 +92,6 @@
 
               <div class="client-menu">
 
-                <!-- BUSCADOR -->
                 <div class="client-search-box">
                   <i class="bi bi-search"></i>
 
@@ -105,7 +105,6 @@
                   />
                 </div>
 
-                <!-- LISTA DE CLIENTES -->
                 <div class="client-options">
 
                   @for (cliente of clientesFiltrados; track cliente.id) {
@@ -342,7 +341,10 @@
 
         <thead>
           <tr>
+            <th>FECHA</th>
+            <th>HORA</th>
             <th>CLIENTE</th>
+            <th>UBICACIÓN DEL CLIENTE</th>
             <th>UBICACIÓN</th>
             <th>VEHÍCULO</th>
             <th>ESTADO</th>
@@ -357,9 +359,15 @@
 
             <tr>
 
+              <td>{{ formatearFecha(item.fecha) }}</td>
+
+              <td>{{ formatearHora(item.fecha) }}</td>
+
               <td>{{ nombreCliente(item.cliente) }}</td>
 
               <td>{{ item.ubicacion }}</td>
+
+              <td>{{ item.destino || 'No registrado' }}</td>
 
               <td>{{ nombreVehiculo(item.vehiculo) }}</td>
 
@@ -402,7 +410,7 @@
           } @empty {
 
             <tr>
-              <td colspan="6" class="empty-table">
+              <td colspan="9" class="empty-table">
                 No se encontraron carreras registradas.
               </td>
             </tr>
@@ -418,4 +426,3 @@
   </section>
 
 </div>
-

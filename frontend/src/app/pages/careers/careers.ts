@@ -30,9 +30,10 @@ export class Careers implements OnInit {
   vehiculoArrastrado: any = null;
   actualizandoVehiculo = false;
 
+  // DATOS DE LA CARRERA
   carrera = {
     ubicacion: '',
-    descripcion: '',
+    destino: '',
     precio: 0,
     clienteId: '',
     vehiculoId: '',
@@ -46,12 +47,15 @@ export class Careers implements OnInit {
     this.cargarCarreras();
   }
 
-  // CARGAR CLIENTES
+  // =========================
+  // CLIENTES
+  // =========================
+
   cargarClientes(): void {
     this.http.get<any[]>(`${this.api}/clients`).subscribe({
       next: data => {
-        this.clientes = data;
-        this.clientesFiltrados = [...data];
+        this.clientes = data || [];
+        this.clientesFiltrados = [...this.clientes];
       },
       error: () => {
         this.error = 'No se pudieron cargar los clientes.';
@@ -59,16 +63,14 @@ export class Careers implements OnInit {
     });
   }
 
-  // NORMALIZAR TEXTO
   normalizar(texto: string): string {
-    return texto
+    return String(texto || '')
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .trim();
   }
 
-  // BUSCAR CLIENTES
   filtrarClientes(): void {
     const texto = this.normalizar(this.busquedaCliente);
 
@@ -82,16 +84,10 @@ export class Careers implements OnInit {
         `${cliente.nombre ?? ''} ${cliente.apellido ?? ''}`
       );
 
-      const apellido = this.normalizar(
-        cliente.apellido ?? ''
-      );
-
-      return nombre.includes(texto) ||
-             apellido.startsWith(texto);
+      return nombre.includes(texto);
     });
   }
 
-  // ABRIR Y CERRAR LISTA DE CLIENTES
   mostrarClientes(): void {
     this.abrirListaClientes = !this.abrirListaClientes;
 
@@ -101,7 +97,6 @@ export class Careers implements OnInit {
     }
   }
 
-  // SELECCIONAR CLIENTE
   seleccionarCliente(cliente: any): void {
     this.carrera.clienteId = String(cliente.id);
     this.busquedaCliente = this.nombreCliente(cliente);
@@ -109,7 +104,6 @@ export class Careers implements OnInit {
     this.abrirListaClientes = false;
   }
 
-  // CAMBIAR CLIENTE
   quitarCliente(): void {
     this.carrera.clienteId = '';
     this.busquedaCliente = '';
@@ -117,11 +111,22 @@ export class Careers implements OnInit {
     this.abrirListaClientes = true;
   }
 
-  // CARGAR VEHÍCULOS
+  nombreCliente(c: any): string {
+    if (!c) return 'Sin cliente';
+
+    return `${c.nombre ?? ''} ${c.apellido ?? ''}`.trim()
+      || c.nombres
+      || 'Sin nombre';
+  }
+
+  // =========================
+  // VEHÍCULOS
+  // =========================
+
   cargarVehiculos(): void {
     this.http.get<any[]>(`${this.api}/vehicles`).subscribe({
       next: data => {
-        this.vehiculos = data;
+        this.vehiculos = data || [];
       },
       error: () => {
         this.error = 'No se pudieron cargar los vehículos.';
@@ -129,11 +134,35 @@ export class Careers implements OnInit {
     });
   }
 
-  // CARGAR CARRERAS
+  get vehiculosDisponibles(): any[] {
+    return this.vehiculos.filter(
+      v => String(v.estado).toUpperCase() === 'DISPONIBLE'
+    );
+  }
+
+  get vehiculosEnCarrera(): any[] {
+    return this.vehiculos.filter(
+      v => String(v.estado).toUpperCase() === 'EN_CARRERA'
+    );
+  }
+
+  nombreVehiculo(v: any): string {
+    if (!v) return 'Sin vehículo';
+
+    return `Unidad ${v.unidad ?? ''} - ${v.placa ?? v.matricula ?? ''}`.trim();
+  }
+
+  // =========================
+  // CARRERAS
+  // =========================
+
   cargarCarreras(): void {
     this.http.get<any[]>(`${this.api}/careers`).subscribe({
       next: data => {
-        this.carreras = data;
+        this.carreras = (data || []).sort((a, b) => {
+          return new Date(b.fecha || 0).getTime() -
+                 new Date(a.fecha || 0).getTime();
+        });
       },
       error: () => {
         this.error = 'No se pudieron cargar las carreras.';
@@ -141,23 +170,40 @@ export class Careers implements OnInit {
     });
   }
 
-  // VEHÍCULOS DISPONIBLES
-  get vehiculosDisponibles(): any[] {
-    return this.vehiculos.filter(
-      v => v.estado === 'DISPONIBLE'
-    );
-  }
-
-  // VEHÍCULOS EN CARRERA
-  get vehiculosEnCarrera(): any[] {
-    return this.vehiculos.filter(
-      v => v.estado === 'EN_CARRERA'
-    );
-  }
-
-  // TOTAL DE CARRERAS
   get totalCarreras(): number {
     return this.carreras.length;
+  }
+
+  // FORMATEAR FECHA Y HORA
+  formatearFecha(fecha: string | Date | null): string {
+    if (!fecha) return 'Sin fecha';
+
+    const valor = new Date(fecha);
+
+    if (isNaN(valor.getTime())) return 'Fecha no válida';
+
+    return new Intl.DateTimeFormat('es-EC', {
+      timeZone: 'America/Guayaquil',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(valor);
+  }
+
+  formatearHora(fecha: string | Date | null): string {
+    if (!fecha) return 'Sin hora';
+
+    const valor = new Date(fecha);
+
+    if (isNaN(valor.getTime())) return 'Hora no válida';
+
+    return new Intl.DateTimeFormat('es-EC', {
+      timeZone: 'America/Guayaquil',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }).format(valor);
   }
 
   // REGISTRAR CARRERA
@@ -167,9 +213,11 @@ export class Careers implements OnInit {
 
     if (
       !this.carrera.ubicacion.trim() ||
+      !this.carrera.destino.trim() ||
       !this.carrera.clienteId
     ) {
-      this.error = 'Completa la ubicación y selecciona un cliente.';
+      this.error =
+        'Completa las dos ubicaciones y selecciona un cliente.';
       return;
     }
 
@@ -182,7 +230,7 @@ export class Careers implements OnInit {
 
     const datos: any = {
       ubicacion: this.carrera.ubicacion.trim(),
-      descripcion: this.carrera.descripcion.trim() || null,
+      destino: this.carrera.destino.trim(),
       precio,
       clienteId: Number(this.carrera.clienteId),
     };
@@ -247,19 +295,38 @@ export class Careers implements OnInit {
     });
   }
 
+  // ELIMINAR CARRERA
+  eliminarCarrera(id: number): void {
+    if (!confirm('¿Deseas eliminar esta carrera?')) return;
+
+    this.http.delete(`${this.api}/careers/${id}`).subscribe({
+      next: () => {
+        this.mensaje = 'Carrera eliminada correctamente.';
+        this.error = '';
+
+        this.cargarCarreras();
+        this.cargarVehiculos();
+      },
+      error: () => {
+        this.error = 'No se pudo eliminar la carrera.';
+      },
+    });
+  }
+
+  // =========================
   // ARRASTRAR VEHÍCULOS
+  // =========================
+
   arrastrarVehiculo(vehiculo: any): void {
     if (!this.actualizandoVehiculo) {
       this.vehiculoArrastrado = vehiculo;
     }
   }
 
-  // PERMITIR SOLTAR VEHÍCULOS
   permitirSoltar(event: DragEvent): void {
     event.preventDefault();
   }
 
-  // CAMBIAR ESTADO DEL VEHÍCULO
   soltarVehiculo(estado: string): void {
     const vehiculo = this.vehiculoArrastrado;
 
@@ -296,29 +363,14 @@ export class Careers implements OnInit {
     });
   }
 
-  // ELIMINAR CARRERA
-  eliminarCarrera(id: number): void {
-    if (!confirm('¿Deseas eliminar esta carrera?')) return;
-
-    this.http.delete(`${this.api}/careers/${id}`).subscribe({
-      next: () => {
-        this.mensaje = 'Carrera eliminada correctamente.';
-        this.error = '';
-
-        this.cargarCarreras();
-        this.cargarVehiculos();
-      },
-      error: () => {
-        this.error = 'No se pudo eliminar la carrera.';
-      },
-    });
-  }
-
+  // =========================
   // LIMPIAR FORMULARIO
+  // =========================
+
   limpiarFormulario(): void {
     this.carrera = {
       ubicacion: '',
-      descripcion: '',
+      destino: '',
       precio: 0,
       clienteId: '',
       vehiculoId: '',
@@ -330,19 +382,5 @@ export class Careers implements OnInit {
 
     this.mensaje = '';
     this.error = '';
-  }
-
-  // NOMBRE DEL CLIENTE
-  nombreCliente(c: any): string {
-    if (!c) return 'Sin cliente';
-
-    return `${c.nombre ?? ''} ${c.apellido ?? ''}`.trim();
-  }
-
-  // NOMBRE DEL VEHÍCULO
-  nombreVehiculo(v: any): string {
-    if (!v) return 'Sin vehículo';
-
-    return `Unidad ${v.unidad ?? ''} - ${v.placa ?? v.matricula ?? ''}`.trim();
   }
 }

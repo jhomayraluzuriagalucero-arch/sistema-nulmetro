@@ -16,23 +16,28 @@ export class Career {
   @PrimaryGeneratedColumn()
   id!: number;
 
+  // Ubicación del cliente
   @Column({ type: 'varchar', length: 200 })
   ubicacion!: string;
 
-  // Sector ahora es opcional
+  // Segunda ubicación
+  @Column({ type: 'varchar', length: 200, nullable: true })
+  destino?: string | null;
+
+  // Sector opcional
   @Column({ type: 'varchar', length: 100, nullable: true })
   sector?: string | null;
 
-  @Column({ type: 'varchar', length: 200, nullable: true })
-  descripcion?: string | null;
-
+  // Precio
   @Column({ type: 'double precision' })
   precio!: number;
 
+  // Estado
   @Column({ default: 'PENDIENTE' })
   estado!: string;
 
-  @CreateDateColumn()
+  // Fecha y hora automáticas al registrar
+  @CreateDateColumn({ type: 'timestamp' })
   fecha!: Date;
 
   @ManyToOne(() => Client, { nullable: false })
